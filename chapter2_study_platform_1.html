@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chapter 2 — How Psychology Joined the Science Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:           #0c0b0a;
+    --bg-soft:      #131211;
+    --bg-card:      #1a1816;
+    --bg-card-hi:   #221f1c;
+    --line:         #2a2723;
+    --line-hi:      #3a342d;
+    --text:         #e8e2d6;
+    --text-mute:    #a39b8c;
+    --text-faint:   #6e6759;
+    --gold:         #c9a96e;
+    --gold-hi:      #e3c896;
+    --gold-soft:    #8a7649;
+
+    /* Branch colours — distinct but harmonised with gold */
+    --b1: #b87a6a;  /* Pre-scientific era — warm terracotta */
+    --b2: #c9a96e;  /* Psychophysics — gold */
+    --b3: #8fa68a;  /* Associationist philosophy — sage */
+    --b4: #7a93a8;  /* Neuroscience — slate blue */
+    --b5: #d4b572;  /* Wundt & new psychology — bright gold */
+    --b6: #a88c6e;  /* Compromise & legacy — bronze */
+
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans:  'DM Sans', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.65;
+    font-size: 17px;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(201,169,110,0.04) 0%, transparent 40%),
+      radial-gradient(circle at 85% 70%, rgba(122,147,168,0.03) 0%, transparent 45%);
+    min-height: 100vh;
+  }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 60px 32px 120px; }
+
+  /* ===================== HEADER ===================== */
+  .masthead {
+    position: relative;
+    border-top: 1px solid var(--line-hi);
+    border-bottom: 1px solid var(--line-hi);
+    padding: 56px 0 64px;
+    margin-bottom: 64px;
+    text-align: center;
+  }
+  .masthead::before, .masthead::after {
+    content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+    width: 80px; height: 1px; background: var(--gold);
+  }
+  .masthead::before { top: -1px; }
+  .masthead::after { bottom: -1px; }
+
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    font-weight: 500;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(2.4rem, 4.8vw, 3.8rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+  .masthead .subtitle {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+    color: var(--gold);
+    margin-bottom: 24px;
+    font-weight: 400;
+  }
+  .masthead .meta {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .masthead .meta span { margin: 0 14px; color: var(--gold-soft); }
+
+  /* ===================== SECTION SCAFFOLD ===================== */
+  section { margin-bottom: 96px; }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    margin-bottom: 36px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 18px;
+  }
+  .section-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.05rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+  .section-head h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+    color: var(--text);
+    line-height: 1.15;
+    flex: 1;
+  }
+
+  .section-intro {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.18rem;
+    line-height: 1.6;
+    color: var(--text-mute);
+    max-width: 780px;
+    margin-bottom: 40px;
+  }
+
+  /* ===================== MIND MAP (SVG) ===================== */
+  .mindmap {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 28px 24px;
+    margin-bottom: 48px;
+    overflow: hidden;
+  }
+  .mindmap svg { width: 100%; height: auto; display: block; }
+
+  .legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-mute);
+  }
+  .legend-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ===================== BIG PICTURE BOXES ===================== */
+  .bp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+  }
+  .bp-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--gold);
+    padding: 24px 26px;
+    border-radius: 2px;
+  }
+  .bp-card h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1.1rem;
+    color: var(--gold);
+    margin-bottom: 12px;
+    letter-spacing: 0.02em;
+  }
+  .bp-card p {
+    color: var(--text-mute);
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+
+  /* ===================== BRANCH SECTIONS ===================== */
+  .branch {
+    margin-bottom: 64px;
+  }
+  .branch-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 24px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    position: relative;
+  }
+  .branch-header::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    background: var(--branch-color, var(--gold));
+  }
+  .branch-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 2.4rem;
+    font-weight: 400;
+    color: var(--branch-color, var(--gold));
+    line-height: 1;
+    min-width: 50px;
+    text-align: center;
+  }
+  .branch-title-block { flex: 1; }
+  .branch-header h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1.5rem;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .branch-header .branch-tagline {
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .branch-header .branch-count {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--text-faint);
+    font-size: 13px;
+    padding-left: 18px;
+    border-left: 1px solid var(--line);
+  }
+
+  /* Transitional prose between concepts */
+  .transition {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: var(--text-mute);
+    padding: 14px 0 14px 26px;
+    margin: 8px 0 8px 0;
+    border-left: 1px solid var(--branch-color, var(--gold));
+    max-width: 920px;
+  }
+
+  /* ===================== CONCEPT CARDS ===================== */
+  .concept {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    margin-bottom: 14px;
+    transition: border-color 0.25s ease, background 0.25s ease;
+  }
+  .concept:hover {
+    border-color: var(--branch-color, var(--gold-soft));
+  }
+  .concept-head {
+    padding: 18px 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    user-select: none;
+  }
+  .concept-id {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--branch-color, var(--gold));
+    min-width: 36px;
+    font-weight: 500;
+  }
+  .concept-title {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--text);
+    flex: 1;
+    line-height: 1.3;
+  }
+  .concept-toggle {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    color: var(--text-faint);
+    transition: transform 0.3s ease, color 0.3s ease;
+    width: 22px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .concept.open .concept-toggle {
+    transform: rotate(45deg);
+    color: var(--branch-color, var(--gold));
+  }
+  .concept-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+  }
+  .concept.open .concept-body { max-height: 4000px; }
+  .concept-inner {
+    padding: 8px 24px 26px 78px;
+    border-top: 1px solid var(--line);
+    margin-top: 0;
+  }
+  .concept.open .concept-inner { border-top: 1px solid var(--line); }
+
+  .field {
+    margin-top: 18px;
+  }
+  .field-label {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--branch-color, var(--gold));
+    margin-bottom: 8px;
+    display: block;
+  }
+  .field-content {
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--text);
+  }
+  .field-content em {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--gold-hi);
+    font-size: 1.05em;
+  }
+  .field-content code, .formula {
+    font-family: 'Courier New', monospace;
+    background: var(--bg-soft);
+    color: var(--gold-hi);
+    padding: 2px 8px;
+    font-size: 14px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .formula { display: block; padding: 10px 16px; margin: 10px 0; text-align: center; font-size: 16px;}
+
+  .exam-block {
+    background: var(--bg-soft);
+    border-left: 2px solid var(--branch-color, var(--gold));
+    padding: 16px 20px;
+    margin-top: 16px;
+    border-radius: 0 2px 2px 0;
+  }
+  .exam-q {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--text);
+    font-size: 1.02rem;
+    line-height: 1.55;
+    margin-bottom: 12px;
+  }
+  .exam-q::before {
+    content: "Q. ";
+    color: var(--branch-color, var(--gold));
+    font-weight: 600;
+    font-style: normal;
+  }
+  .exam-a {
+    font-size: 15.5px;
+    color: var(--text-mute);
+    line-height: 1.65;
+    padding-left: 18px;
+    border-left: 1px dashed var(--line-hi);
+  }
+  .exam-a::before {
+    content: "A. ";
+    color: var(--branch-color, var(--gold));
+    font-weight: 600;
+    margin-left: -18px;
+  }
+
+  /* ===================== MISTAKES SECTION ===================== */
+  .mistake {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-left: 3px solid #b87a6a;
+    padding: 22px 26px;
+    margin-bottom: 16px;
+    border-radius: 2px;
+  }
+  .mistake h4 {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #d59488;
+    margin-bottom: 12px;
+  }
+  .mistake-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-top: 8px;
+  }
+  .mistake-cell .lbl {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .mistake-cell .lbl.wrong { color: #d59488; }
+  .mistake-cell p {
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--text-mute);
+  }
+
+  /* ===================== TABLES ===================== */
+  .qref-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-card);
+    margin-bottom: 32px;
+    border: 1px solid var(--line);
+    font-size: 15px;
+  }
+  .qref-table caption {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--gold);
+    text-align: left;
+    padding: 18px 20px 14px;
+    background: var(--bg-soft);
+    border-bottom: 1px solid var(--line);
+    caption-side: top;
+  }
+  .qref-table th, .qref-table td {
+    padding: 14px 18px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+  }
+  .qref-table th {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: var(--bg-soft);
+  }
+  .qref-table td:first-child {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--gold-hi);
+    font-size: 15px;
+  }
+  .qref-table tr:last-child td { border-bottom: none; }
+  .qref-table tr:hover td { background: var(--bg-card-hi); }
+
+  /* ===================== CHECKLIST ===================== */
+  .checklist {
+    background: var(--bg-card);
+    border: 1px solid var(--line-hi);
+    padding: 32px 36px;
+    border-radius: 2px;
+  }
+  .check-group { margin-bottom: 28px; }
+  .check-group:last-child { margin-bottom: 0; }
+  .check-group h4 {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--gold);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    letter-spacing: 0.02em;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 9px 0;
+    font-size: 15.5px;
+    color: var(--text);
+    line-height: 1.5;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .check-item:hover { color: var(--gold-hi); }
+  .check-item input {
+    appearance: none;
+    width: 16px; height: 16px;
+    border: 1px solid var(--gold-soft);
+    border-radius: 1px;
+    flex-shrink: 0;
+    margin-top: 4px;
+    cursor: pointer;
+    position: relative;
+    background: transparent;
+  }
+  .check-item input:checked {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+  .check-item input:checked::after {
+    content: "✓";
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--bg);
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .check-item.done { color: var(--text-faint); text-decoration: line-through; }
+
+  /* ===================== NAVIGATION ===================== */
+  .toc {
+    position: sticky;
+    top: 0;
+    background: rgba(12,11,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    margin: 0 -32px 0 -32px;
+    padding: 14px 32px;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 0;
+    justify-content: center;
+    font-size: 12px;
+  }
+  .toc a {
+    color: var(--text-mute);
+    text-decoration: none;
+    padding: 6px 14px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    border-right: 1px solid var(--line);
+  }
+  .toc a:last-child { border-right: none; }
+  .toc a:hover { color: var(--gold); }
+
+  /* ===================== FOOTER ===================== */
+  .endmark {
+    text-align: center;
+    margin-top: 80px;
+    padding-top: 36px;
+    border-top: 1px solid var(--line);
+    color: var(--text-faint);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.95rem;
+  }
+  .endmark .symbol {
+    font-size: 1.4rem;
+    color: var(--gold);
+    margin-bottom: 10px;
+    letter-spacing: 0.4em;
+  }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 32px 18px 80px; }
+    .mistake-grid { grid-template-columns: 1fr; }
+    .concept-inner { padding: 8px 18px 22px 18px; }
+    .branch-header { flex-wrap: wrap; }
+    .branch-header .branch-count { padding-left: 0; border-left: none; flex-basis: 100%; padding-top: 6px;}
+    .toc { font-size: 10.5px; }
+    .toc a { padding: 6px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <nav class="toc">
+    <a href="#mindmap">Mind Map</a>
+    <a href="#bigpic">Big Picture</a>
+    <a href="#concepts">40 Concepts</a>
+    <a href="#mistakes">Mistakes</a>
+    <a href="#tables">Tables</a>
+    <a href="#checklist">Checklist</a>
+  </nav>
+
+  <!-- ===================== MASTHEAD ===================== -->
+  <header class="masthead">
+    <div class="eyebrow">Chapter II · A History of Modern Psychology</div>
+    <h1>What Compromises Should You Make<br>If You Want to Join a Group of People?</h1>
+    <div class="subtitle">How psychology joined the science club</div>
+    <div class="meta">
+      Study Platform <span>·</span> First-Year Psychology <span>·</span> Exam Preparation
+    </div>
+  </header>
+
+  <!-- ===================== SECTION 0A — MIND MAP ===================== -->
+  <section id="mindmap">
+    <div class="section-head">
+      <span class="section-num">0A</span>
+      <h2>Conceptual Mind Map — How Everything Connects</h2>
+    </div>
+    <p class="section-intro">
+      The chapter pivots on a single strategic question: <em>what did psychology have to give up to be accepted as a science?</em>
+      Six branches feed into Wundt's compromise. Read the map first; everything below sits under one of these branches.
+    </p>
+
+    <div class="mindmap">
+      <svg viewBox="0 0 1100 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mind map of Chapter 2">
+        <defs>
+          <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#c9a96e" stop-opacity="0.25"/>
+            <stop offset="100%" stop-color="#c9a96e" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Connecting lines -->
+        <g stroke-width="1" fill="none" opacity="0.55">
+          <path d="M 550 360 Q 350 250 200 170" stroke="#b87a6a"/>
+          <path d="M 550 360 Q 380 200 220 380" stroke="#c9a96e"/>
+          <path d="M 550 360 Q 420 480 200 580" stroke="#8fa68a"/>
+          <path d="M 550 360 Q 720 480 900 580" stroke="#7a93a8"/>
+          <path d="M 550 360 Q 720 200 880 380" stroke="#d4b572"/>
+          <path d="M 550 360 Q 700 240 900 170" stroke="#a88c6e"/>
+        </g>
+
+        <!-- Central node -->
+        <circle cx="550" cy="360" r="130" fill="url(#centerGlow)"/>
+        <circle cx="550" cy="360" r="92" fill="#1a1816" stroke="#c9a96e" stroke-width="1.2"/>
+        <text x="550" y="345" text-anchor="middle" fill="#e3c896" font-family="Cormorant Garamond" font-style="italic" font-size="15">The central</text>
+        <text x="550" y="365" text-anchor="middle" fill="#e3c896" font-family="Cormorant Garamond" font-style="italic" font-size="15">question</text>
+        <text x="550" y="392" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="9" letter-spacing="2">⎯⎯⎯</text>
+        <text x="550" y="410" text-anchor="middle" fill="#e8e2d6" font-family="Cormorant Garamond" font-size="14" font-weight="500">How did</text>
+        <text x="550" y="427" text-anchor="middle" fill="#e8e2d6" font-family="Cormorant Garamond" font-size="14" font-weight="500">psychology</text>
+        <text x="550" y="444" text-anchor="middle" fill="#e8e2d6" font-family="Cormorant Garamond" font-size="14" font-weight="500">become a science?</text>
+
+        <!-- Branch 1: Pre-scientific era (top-left) -->
+        <g>
+          <rect x="20" y="120" width="280" height="115" rx="2" fill="#1a1816" stroke="#b87a6a" stroke-width="1.2"/>
+          <rect x="20" y="120" width="4" height="115" fill="#b87a6a"/>
+          <text x="40" y="148" fill="#b87a6a" font-family="DM Sans" font-size="9" font-weight="600" letter-spacing="2.5">BRANCH 01</text>
+          <text x="40" y="172" fill="#e8e2d6" font-family="Cormorant Garamond" font-size="17" font-weight="500">Pre-scientific Era</text>
+          <text x="40" y="195" fill="#a39b8c" font-family="DM Sans" font-size="11.5">Cartesian dualism · Psyche</text>
+          <text x="40" y="212" fill="#a39b8c" font-family="DM Sans" font-size="11.5">Spiritualism · Paranormal</text>
+          <text x="40" y="229" fill="#a39b8c" font-family="DM Sans" font-size="11.5">Society for Psychical Research</text>
+        </g>
+
+        <!-- Branch 2: Psychophysics (left-mid) -->
+        <g>
+          <rect x="20" y="330" width="280" height="115" rx="2" fill="#1a1816" stroke="#c9a96e" stroke-width="1.2"/>
+          <rect x="20" y="330" width="4" height="115" fill="#c9a96e"/>
+          <text x="40" y="358" fill="#c9a96e" font-family="DM Sans" font-size="9" font-weight="600" letter-spacing="2.5">BRANCH 02</text>
+          <text x="40" y="382" fill="#e8e2d6" font-family="Cormorant Garamond" font-size="17" font-weight="500">Psychophysics</text>
+          <text x="40" y="405" fill="#a39b8c" font-family="DM Sans" font-size="11.5">Weber · Fechner · JND</text>
+          <text x="40" y="422" fill="#a39b8c" font-family="DM Sans" font-size="11.5">Two-point threshold · Methods</text>
+          <text x="40" y="439" fill="#a39b8c" font-family="DM Sans" font-size="11.5">Quantitative laws of sensation</text>
+        </g>
+
+        <!-- Branch 3: Associationist philosophy (bottom-left) -->
+        <g>
+          <rect x="20" y="540" width="280" height="115" rx="2" fill="#1a1816" stroke="#8fa68a" stroke-width="1.2"/>
+          <rect x="20" y="540" width="4" height="115" fill="#8fa68a"/>
+          <text x="40" y="568" fill="#8fa68a" font-family="DM Sans" font-size="9" font-weight="600" letter-spacing="2.5">BRANCH 03</text>
+          <text x="40" y="592" fill="#e8e2d6" font-family="Cormorant Garamond" font-size="17" font-weight="500">Associationist Philosophy</text>
+          <text x="40" y="615" fill="#a39b8c" font-family="DM Sans" font-size="11.5">Hartley · Locke · the Mills</text>
+          <text x="40" y="632" fill="#a39b8c" font-family="DM Sans" font-size="11.5">Tabula rasa · Vibrations</text>
+          <text x="40" y="649" fill="#a39b8c" font-family="DM Sans" font-size="11.5">Coalescence vs Brick wall</text>
+        </g>
+
+        <!-- Branch 4: Neuroscience (bottom-right) -->
+        <g>
+          <rect x="800" y="540" width="280" height="115" rx="2" fill="#1a1816" stroke="#7a93a8" stroke-width="1.2"/>
+          <rect x="800" y="540" width="4" height="115" fill="#7a93a8"/>
+          <text x="820" y="568" fill="#7a93a8" font-family="DM Sans" font-size="9" font-weight="600" letter-spacing="2.5">BRANCH 04</text>
+          <text x="820" y="592" fill="#e8e2d6" font-family="Cormorant Garamond" font-size="17" font-weight="500">Neuroscience Findings</text>
+          <text x="820" y="615" fill="#a39b8c" font-family="DM Sans" font-size="11.5">Broca · Wernicke</text>
+          <text x="820" y="632" fill="#a39b8c" font-family="DM Sans" font-size="11.5">Localisation of function</text>
+          <text x="820" y="649" fill="#a39b8c" font-family="DM Sans" font-size="11.5">Phineas Gage · Prefrontal lobe</text>
+        </g>
+
+        <!-- Branch 5: Wundt (right-mid) -->
+        <g>
+          <rect x="800" y="330" width="280" height="115" rx="2" fill="#1a1816" stroke="#d4b572" stroke-width="1.5"/>
+          <rect x="800" y="330" width="4" height="115" fill="#d4b572"/>
+          <text x="820" y="358" fill="#d4b572" font-family="DM Sans" font-size="9" font-weight="600" letter-spacing="2.5">BRANCH 05 · CORE</text>
+          <text x="820" y="382" fill="#e8e2d6" font-family="Cormorant Garamond" font-size="17" font-weight="500">Wundt &amp; the New Psychology</text>
+          <text x="820" y="405" fill="#a39b8c" font-family="DM Sans" font-size="11.5">Leipzig 1879 · Inner perception</text>
+          <text x="820" y="422" fill="#a39b8c" font-family="DM Sans" font-size="11.5">Immediate experience · Voluntarism</text>
+          <text x="820" y="439" fill="#a39b8c" font-family="DM Sans" font-size="11.5">Völkerpsychologie · Apperception</text>
+        </g>
+
+        <!-- Branch 6: Compromise & legacy (top-right) -->
+        <g>
+          <rect x="800" y="120" width="280" height="115" rx="2" fill="#1a1816" stroke="#a88c6e" stroke-width="1.2"/>
+          <rect x="800" y="120" width="4" height="115" fill="#a88c6e"/>
+          <text x="820" y="148" fill="#a88c6e" font-family="DM Sans" font-size="9" font-weight="600" letter-spacing="2.5">BRANCH 06</text>
+          <text x="820" y="172" fill="#e8e2d6" font-family="Cormorant Garamond" font-size="17" font-weight="500">Compromise &amp; Legacy</text>
+          <text x="820" y="195" fill="#a39b8c" font-family="DM Sans" font-size="11.5">Strategic restriction</text>
+          <text x="820" y="212" fill="#a39b8c" font-family="DM Sans" font-size="11.5">Inductivism · Pure science</text>
+          <text x="820" y="229" fill="#a39b8c" font-family="DM Sans" font-size="11.5">Two interpretations of Wundt</text>
+        </g>
+
+        <!-- Annotation arrows for the synthesis -->
+        <g opacity="0.4" stroke="#c9a96e" stroke-dasharray="2 4" fill="none">
+          <path d="M 280 600 Q 420 580 480 440" />
+          <path d="M 820 600 Q 680 580 620 440" />
+        </g>
+        <text x="550" y="580" text-anchor="middle" fill="#8a7649" font-family="Cormorant Garamond" font-style="italic" font-size="13">three strands integrated by Wundt</text>
+      </svg>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item"><span class="legend-dot" style="background:#b87a6a"></span>Pre-scientific (paranormal, soul, dualism)</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#c9a96e"></span>Psychophysics (measurement of sensation)</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#8fa68a"></span>Philosophy of mind (higher cognition)</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#7a93a8"></span>Neuroscience (brain–thought link)</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#d4b572"></span>Wundt (the integrative compromise)</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#a88c6e"></span>Legacy (what the compromise won)</div>
+    </div>
+  </section>
+
+  <!-- ===================== SECTION 0 — BIG PICTURE ===================== -->
+  <section id="bigpic">
+    <div class="section-head">
+      <span class="section-num">0</span>
+      <h2>The Big Picture</h2>
+    </div>
+    <p class="section-intro">
+      Before drilling into concepts, fix the macro-argument in your mind. The chapter is an intellectual history with a strategic
+      moral: psychology became a science not by accident but by deliberate compromise.
+    </p>
+
+    <div class="bp-grid">
+      <div class="bp-card">
+        <h3>Central Question</h3>
+        <p>What did psychology have to give up, restrict, or redefine in order to be accepted into the nineteenth-century "club of sciences"?
+        The answer: it had to break with the paranormal, adopt measurement, restrict its subject matter to immediate experience, and model itself on physics and chemistry.</p>
+      </div>
+      <div class="bp-card">
+        <h3>Why It Matters Scientifically</h3>
+        <p>Modern psychology's identity — its insistence on falsifiability, experimentation and statistical evidence — is a direct
+        inheritance of the 1879 compromise. Without that move, psychology might have remained a branch of philosophy or metaphysics,
+        not a science with laboratories.</p>
+      </div>
+      <div class="bp-card">
+        <h3>Why It Matters Practically</h3>
+        <p>Three strands fed into the new psychology — sensory psychophysiology, associationist philosophy, and neuroscience.
+        Each contributed a method or evidence base. Together they made the experimental study of the mind plausible. Today's cognitive,
+        clinical and neuro-psychology all trace back to this triple integration.</p>
+      </div>
+      <div class="bp-card">
+        <h3>Connection to the Wider Field</h3>
+        <p>The chapter sits between Chapter 1 (what counts as science: falsifiability, induction, metatheory) and Chapter 3 onwards
+        (American functionalism, behaviourism, gestalt, humanism). Wundt's compromise is the hinge. Everything downstream — including
+        the rejection of voluntarism and introspection — is a reaction to it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SECTION 1 — HIGH-YIELD CONCEPTS ===================== -->
+  <section id="concepts">
+    <div class="section-head">
+      <span class="section-num">1</span>
+      <h2>High-Yield Exam Concepts · 40 cards</h2>
+    </div>
+    <p class="section-intro">
+      Forty concepts, organised under the six branches. Each card opens to reveal definition, explanation, example, and an exam application
+      with model answer. Within each branch, transitional prose shows how concepts build on, contrast with, or depend on one another.
+    </p>
+
+    <!-- ============ BRANCH 1 ============ -->
+    <div class="branch" style="--branch-color: var(--b1);">
+      <div class="branch-header">
+        <span class="branch-num">I</span>
+        <div class="branch-title-block">
+          <h3>Pre-scientific Era — When Psychology Was Definitely Not a Science</h3>
+          <div class="branch-tagline">From the soul, to spiritualism, to the urgent need for a clean break</div>
+        </div>
+        <span class="branch-count">6 concepts</span>
+      </div>
+
+      <p class="transition">
+        The chapter opens by establishing the problem psychology faced. To understand why a "compromise" was needed at all, you must
+        first understand the company psychology was keeping in the seventeenth, eighteenth and nineteenth centuries — Descartes' dualism,
+        Greek myth, and ultimately the Victorian séance.
+      </p>
+
+      <!-- Concept 1 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">01</span>
+          <span class="concept-title">Cartesian Dualism</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">Descartes' philosophical doctrine that there are <em>two kinds of substance</em> in the world: a mind substance (under the jurisdiction of the Church) and a body substance (the legitimate domain of science).</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">A diplomatic seventeenth-century compromise that freed physical science from religious oversight. Its negative consequence was that the study of mind was placed <em>outside</em> the realm of real science — a structural barrier psychology would later have to overcome.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">The Church could legitimately discipline a theologian's account of the soul, but had no jurisdiction over an anatomist describing how blood circulated.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">Why is Cartesian dualism described as a "diplomatic compromise" and what was its long-term cost for psychology?</div>
+            <div class="exam-a">Descartes proposed two substances — mind (Church) and body (science) — to free physical science from religious authority without provoking Rome. The unintended cost was that the mind was placed outside scientific jurisdiction, leaving psychology associated with religion and metaphysics for the next two centuries.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 2 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">02</span>
+          <span class="concept-title">Etymology of "Psychology" — Psyche and Eros</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">"Psychology" derives from Greek for <em>the study of the soul</em>. Psyche was a human-turned-goddess representing the soul, who married Eros, the god of love.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">The etymological inheritance bound psychology to myth and religion. Until the nineteenth century, "Psyche" sat firmly in the irrational, mythic world — the very world a science had to dissociate itself from to gain credibility.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">A nineteenth-century educated reader hearing the word <em>psychology</em> would more naturally associate it with the soul or the romantic Eros–Psyche myth than with measurement or experiment.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">How did the etymology of "psychology" create a problem for nineteenth-century psychologists?</div>
+            <div class="exam-a">"Psychology" literally means "study of the soul," and Psyche was a mythic goddess. The word carried associations with religion, myth and the irrational. To be accepted as a science, the new psychology had to redefine its subject matter so it no longer evoked the soul.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <p class="transition">
+        Etymology dragged psychology toward the mythic; nineteenth-century events dragged it somewhere even more damaging — the séance.
+        As traditional Christianity weakened, an alternative religion of <em>spiritualism</em> rushed into the cultural vacuum, and the
+        public came to associate "psychology" with paranormal claims about the soul rather than with measurement.
+      </p>
+
+      <!-- Concept 3 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">03</span>
+          <span class="concept-title">Spiritualism &amp; the Universal Soul</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">A nineteenth-century religious movement based on the belief in a <em>universal soul</em> manifested through paranormal phenomena. Like the concept of God, the universal soul is unfalsifiable.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">Spiritualism rose between the mid-nineteenth century and the First World War as faith in traditional Christianity declined. Because it was unfalsifiable (Chapter 1), it could not be science — yet it claimed psychology as its territory, dragging the discipline into non-scientific company.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">A widespread Victorian belief that one could contact deceased relatives through mediums or domestic techniques such as the ouija board.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">Why was spiritualism's relationship to psychology problematic, even though some psychologists took its claims seriously?</div>
+            <div class="exam-a">Spiritualism's central claim — a universal soul — is unfalsifiable, so it cannot be tested scientifically (Chapter 1). Even though some early psychologists thought paranormal claims were worth investigating, the public associated psychology with paranormal "non-science", which damaged psychology's bid for scientific status.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 4 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">04</span>
+          <span class="concept-title">The Ouija Board as a Psychological Phenomenon</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">A parlour technique in which letters are arranged round a glass and group members place a finger on it; the glass appears to spell out messages from spirits.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">The board is interesting <em>because it works as a demonstration of unconscious motor action</em>: people genuinely do not realise they are pushing the glass; they spell out what they wish a spirit to say. Many "psychical" phenomena of the period are similarly explained by ordinary psychological mechanisms — a foretaste of what scientific psychology could deliver.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">Five sitters round a table all sincerely report that the glass moves of its own accord; a modern psychologist would attribute this to the ideomotor effect — small unconscious muscle movements driven by expectation.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">Use the ouija board to illustrate how scientific psychology can re-explain "paranormal" phenomena.</div>
+            <div class="exam-a">Sitters honestly believe they are not pushing the glass, yet ordinary psychological mechanisms — unconscious motor action and expectancy — are sufficient to explain the movement. The phenomenon is real but not paranormal. Re-describing supposed paranormal events in terms of known psychological mechanisms is one way scientific psychology demarcated itself from spiritualism.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 5 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">05</span>
+          <span class="concept-title">Society for Psychical Research (1882)</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">A Cambridge society founded in 1882 to investigate paranormal claims; its <em>Journal of the Society for Psychical Research</em> has been published continuously since then. The British Psychological Society, by contrast, was founded in London in 1901.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">The chronology matters: the psychical society <em>predates</em> the British Psychological Society by nineteen years. Institutionally, the paranormal had a head start over scientific psychology, deepening the public confusion between the two.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">An educated Briton in 1895 was likelier to have heard of the psychical society than of any university psychology laboratory.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">Why does the date 1882 matter for the public reception of scientific psychology?</div>
+            <div class="exam-a">The Society for Psychical Research, founded in 1882, predates the British Psychological Society (1901). The institutional landscape thus presented psychical research first, reinforcing public confusion between "psychical" and "psychological" and creating a reputational hurdle scientific psychology had to overcome.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 6 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">06</span>
+          <span class="concept-title">"Psychical" vs "Psychological"</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content"><em>Psychical</em> refers to paranormal phenomena and the spirit world; <em>psychological</em> refers to the scientific study of mind and behaviour. The two terms were widely confused in early twentieth-century public discourse.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">A <em>Punch</em> cartoon (early 1900s) titled "Dinner Dance of the British Psychological Society" showed members dancing with invisible partners — a joke that turns on the public's failure to distinguish the two words.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">A modern equivalent: a journalist using "schizophrenic" to mean "two-minded" rather than the clinical disorder.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">What does the <em>Punch</em> cartoon reveal about the cultural status of psychology in 1900?</div>
+            <div class="exam-a">It satirises the public's failure to distinguish "psychical" from "psychological". The joke only lands if readers see no clear difference between the two — evidence that scientific psychology in 1900 was still imaginatively linked with séances and invisible spirits.</div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- ============ BRANCH 2 ============ -->
+    <div class="branch" style="--branch-color: var(--b2);">
+      <div class="branch-header">
+        <span class="branch-num">II</span>
+        <div class="branch-title-block">
+          <h3>Psychophysics — The Measurement Strand</h3>
+          <div class="branch-tagline">Weber and Fechner give psychology its first quantitative laws</div>
+        </div>
+        <span class="branch-count">11 concepts</span>
+      </div>
+
+      <p class="transition">
+        Having seen what psychology had to escape, we now meet the first thing that made the escape possible: <em>measurement</em>.
+        Nineteenth-century science equated rigour with measurement, and Weber's anatomical training led him to ask
+        a deceptively simple question — can sensations themselves be measured? Once the answer was "yes", the door to
+        scientific status opened.
+      </p>
+
+      <!-- Concept 7 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">07</span>
+          <span class="concept-title">Sensory Psychophysiology (Ernst Weber, 1795–1878)</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">Weber's term for the new field of measuring sensations as they relate to physiological stimulation of the sensory nerves. A short conceptual leap from sensory anatomy to the study of sensations themselves.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">Weber, an anatomist at Leipzig, asked: if a stimulus produces a sensation, can we measure that sensation? Because nineteenth-century scientific advance was synonymous with measurement, his first instinct was numerical, not theoretical.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">Studying how stimulating the skin produces touch — and turning the question into <em>how much</em> stimulation is needed before the touch is felt as such.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">Why is Weber's move from anatomy to sensation a significant moment in the history of psychology?</div>
+            <div class="exam-a">By treating sensations as measurable quantities rather than as private mental events, Weber established the precedent that mental phenomena could be studied with the same numerical rigour as the physical body. This made a science of mind plausible for the first time.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 8 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">08</span>
+          <span class="concept-title">Two-point Threshold &amp; the Aesthesiometer</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">The <em>two-point threshold</em> is the minimum distance at which two simultaneously applied points on the skin are felt as two rather than one. Weber measured it with an adjustable compass dignified with the name <em>aesthesiometer</em>.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">Weber found that touch sensitivity varies systematically across the body — the back is far less sensitive than the hand — and that placing the points along the limb gives a different result from placing them across it. These are reproducible, quantitative findings.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">With pencil tips two centimetres apart, the participant feels two pencils on the hand; on the back, they may feel only one. Bringing the pencils to two millimetres apart produces a single sensation everywhere.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">Describe the aesthesiometer and explain what it allowed Weber to demonstrate.</div>
+            <div class="exam-a">The aesthesiometer was an adjustable compass with two points. Weber used it to measure the smallest distance at which two skin contacts are felt as two rather than one. He demonstrated that this two-point threshold varies systematically over the body and with the orientation of the points — a reproducible, measurable property of sensation.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 9 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">09</span>
+          <span class="concept-title">The Just Noticeable Difference (JND)</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">The <em>JND</em> is the smallest difference between two stimuli that a person can reliably tell apart. Weber introduced the concept while studying weight, lengths, lines and pitches.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">Weber asked participants to lift two weights sequentially in the same hand and report whether they were the same or different. The JND is the smallest weight difference at which they reliably said "different". The JND turned a private experience (noticing a difference) into a number.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">A 1 kg bag and a 1.5 kg bag of sugar are obviously different. A 50 kg sack and a 50.5 kg sack feel identical. The JND is around 0.2 kg at 1 kg but much larger at 50 kg.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">Define the JND and give an example illustrating that it is not constant in absolute terms.</div>
+            <div class="exam-a">The JND is the smallest difference between two stimuli that produces a reliable judgment of difference. It is not constant in absolute terms — at 1 kg the JND is about 0.2 kg, while at 50 kg the JND is about 10 kg. What is constant is the ratio of JND to stimulus intensity, not the JND itself.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 10 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">10</span>
+          <span class="concept-title">Weber's Law</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">Across all sensory modalities tested, the ratio of the JND to the stimulus intensity is approximately constant:</div>
+          </div>
+          <div class="formula">JND / Stimulus intensity = Constant</div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">The constant differs between modalities (vision, weight, touch, pitch), but for any given modality the ratio is fixed. Weber's law was named by others. It is a <em>quantitative</em> prediction, not merely qualitative.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">If the JND for weight is 0.2 kg at a stimulus of 1 kg (ratio = 0.2), then at 50 kg the JND is predicted to be 50 × 0.2 = 10 kg.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">State Weber's law and explain its significance for psychology's claim to be a science.</div>
+            <div class="exam-a">Weber's law states that JND/stimulus intensity is approximately constant within a sensory modality. Its significance is that it provides a precise <em>quantitative</em> prediction about subjective experience — exactly the kind of mathematical regularity nineteenth-century physics had made the gold standard for science. Quantitative prediction strengthened psychology's claim to scientific status.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <p class="transition">
+        Weber gave psychology its first law. Fechner — Weber's student at Leipzig — extended the work, gave it a name that
+        survives today, and added two further methods that addressed a flaw in Weber's procedure: people differ in their
+        criteria for saying "different", and Fechner's methods control for that.
+      </p>
+
+      <!-- Concept 11 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">11</span>
+          <span class="concept-title">Psychophysics (Gustav Fechner, 1801–1887)</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content"><em>Psychophysics</em> is Fechner's renaming of Weber's "sensory psychophysiology" — the quantitative study of the relationship between physical stimuli and the subjective sensations they produce. The name has endured.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">Fechner extended Weber's work, popularised it, and added new methods. He is also a precursor of modern signal detection theory.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">A modern psychophysics laboratory measuring the threshold at which a faint tone becomes audible against background noise.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">What is the relationship between Weber's "sensory psychophysiology" and Fechner's "psychophysics"?</div>
+            <div class="exam-a">They denote the same enterprise: the quantitative study of how physical stimulation gives rise to subjective sensation. Fechner adopted the name "psychophysics", extended Weber's methods, popularised the field, and the new label stuck.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 12 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">12</span>
+          <span class="concept-title">Fechner's Method 1 — Forced Choice</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">A method in which the participant is presented with pairs of stimuli (e.g., two lines) and <em>must</em> say which is longer; they are not allowed to answer "the same". The JND is defined as the level of difference just above what produces a random (chance) response.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">Forced choice avoids a problem with Weber's procedure: people set different personal criteria for what counts as "different", which inflates inter-subject variability. Forcing a choice removes the criterion. This insight is also the precursor to <em>signal detection theory</em>, which formalises how false alarms and missed hits vary systematically across observers.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">Two lines, 100 mm and 101 mm. The participant <em>must</em> declare which is longer; they cannot say "the same".</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">Why does Fechner's forced-choice method improve on Weber's original procedure?</div>
+            <div class="exam-a">In Weber's "same or different" procedure, individuals adopt different personal criteria for declaring difference, generating systematic noise across participants. Fechner's forced choice removes that latitude — the participant must pick — which standardises the response and isolates the sensory signal from the decision criterion. This anticipates signal detection theory.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 13 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">13</span>
+          <span class="concept-title">Fechner's Method 2 — Method of Adjustment / Average Error</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">The participant adjusts a variable stimulus until it appears equal to a comparison stimulus. There is always a small error in either direction; Fechner took the average of these errors as a measure of the JND.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">Fechner called this the <em>method of average error</em>; later writers called it the <em>method of adjustment</em>. It supplements forced choice by giving an alternative route to a JND estimate.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">A participant turns a dial to make a tone match the loudness of a reference tone. The average mismatch across many trials is the JND.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">How is the JND defined under Fechner's method of adjustment?</div>
+            <div class="exam-a">The participant adjusts a stimulus until it appears equal to a reference. Each adjustment shows a small error, slightly above or below the true match. The JND is taken as the average of those errors across many trials.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 14 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">14</span>
+          <span class="concept-title">Fechner's Law</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">Fechner showed that Weber's law follows a logarithmic function:</div>
+          </div>
+          <div class="formula">S = k × log R</div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">Where <em>S</em> is the psychological sensation, <em>R</em> is the physical stimulus intensity, and <em>k</em> is a constant. Fechner's law is recognised as a slight extension of Weber's earlier law. Both laws are notable for being <em>quantitative</em>: they predict precisely how much sensation should change, not merely that it will.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">Doubling the physical intensity of a tone does not double the sensation of loudness; loudness grows logarithmically with intensity, which is why decibel scales are logarithmic.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">Distinguish Weber's law from Fechner's law and explain why both are scientifically important.</div>
+            <div class="exam-a">Weber's law is JND/stimulus = constant. Fechner's law restates that relationship as a logarithmic function: S = k log R. Both are quantitative — they predict <em>precisely</em> how much sensation should change with stimulus intensity. In a nineteenth-century scientific climate that equated rigour with mathematical regularity, this kind of quantitative prediction made psychology look credibly like physics.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 15 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">15</span>
+          <span class="concept-title">Quantitative vs Qualitative Prediction</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">A <em>qualitative</em> prediction merely states that a quantity will change (e.g., "JND increases with stimulus intensity"). A <em>quantitative</em> prediction states <em>by how much</em> it will change (e.g., "JND will be 0.2 × intensity").</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">Weber and Fechner did not use statistical testing — they predated formal stats classes. Their theories were quantitative because nineteenth-century physics was quantitative; Weber's brother was a physicist and the family modelled its work on physical equations.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">Qualitative: "Heavier weights produce larger JNDs." Quantitative: "JND = 0.2 × weight."</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">Why is the distinction between quantitative and qualitative prediction important for understanding Weber's and Fechner's place in scientific psychology?</div>
+            <div class="exam-a">Weber and Fechner did not merely claim that JND increases with stimulus magnitude — they specified precisely how much. This mirrored the mathematical theories of nineteenth-century physics. Statistical testing of qualitative predictions came later. Their quantitative ambition was central to psychology's bid for scientific status.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 16 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">16</span>
+          <span class="concept-title">Experimental Aesthetics &amp; the Golden Ratio</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">Fechner extended psychophysical methods to aesthetics, asking participants to compare rectangles and report which was most beautiful. He confirmed (initially) the millennia-old <em>golden ratio</em> hypothesis: rectangles with a short-to-long side ratio of 1 : 1.62 are judged most beautiful.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">Later researchers (Höge, 1997) showed Fechner's results were anomalous and that preference depends on the method used. Despite this, Fechner is regarded as the <em>father of experimental aesthetics</em>.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">Three rectangles — narrow, golden-ratio, square. Many viewers prefer the middle (golden) rectangle, but the preference is not robust across all measurement methods.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">What did Fechner demonstrate about the golden ratio, and how have later researchers complicated his finding?</div>
+            <div class="exam-a">Fechner asked participants to compare rectangles and reported that those with sides in a 1 : 1.62 ratio were judged most beautiful, supporting the golden-ratio hypothesis. Later research (Höge, 1997) showed his results were method-dependent and likely anomalous. Even so, the methodological innovation — applying psychophysical comparison to aesthetic judgment — established experimental aesthetics as a field.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 17 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">17</span>
+          <span class="concept-title">Signal Detection Theory (Precursor)</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">A modern theory that formally separates <em>sensitivity</em> (ability to detect a signal) from <em>response criterion</em> (the threshold above which the participant will say "yes, I detected it"). False alarms and missed hits vary systematically across people and contexts.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">Fechner's awareness that participants set different criteria for "difference" foreshadowed signal detection theory. Most modern perception courses teach SDT as part of the perception module; its lineage runs back to Fechner's forced-choice method.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">A radiologist who flags every suspicious shadow has a low criterion (high false alarm rate); one who only flags certain cases has a high criterion (more misses). SDT measures the underlying sensitivity independently of either choice.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">How does Fechner's work prefigure modern signal detection theory?</div>
+            <div class="exam-a">Fechner recognised that participants apply different personal criteria when judging whether two stimuli differ, and that false alarms and missed hits therefore vary systematically. Signal detection theory later formalised this by separating sensitivity from response criterion. Fechner's forced-choice procedure is the historical precursor.</div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- ============ BRANCH 3 ============ -->
+    <div class="branch" style="--branch-color: var(--b3);">
+      <div class="branch-header">
+        <span class="branch-num">III</span>
+        <div class="branch-title-block">
+          <h3>British Associationist Philosophy — The Higher-Cognition Strand</h3>
+          <div class="branch-tagline">Hartley, Locke and the Mills supply a model of thought</div>
+        </div>
+        <span class="branch-count">6 concepts</span>
+      </div>
+
+      <p class="transition">
+        Sensations are only the lower floor of the mind. Higher mental processes — what we now call cognitions — needed a
+        scientific story too. The British associationist philosophers supplied it, and they did so in a way that mattered for the
+        new psychology: they assumed that mental events arise from physical events in the brain, even when their specific theories
+        of <em>how</em> were wrong.
+      </p>
+
+      <!-- Concept 18 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">18</span>
+          <span class="concept-title">Hartley's Vibration Theory</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">David Hartley (1705–1757) proposed that the brain, spinal cord and nerves contain particles that vibrate. <em>Moderate</em> vibration produced pleasure, <em>large</em> vibration produced pain. The hypothesis arose from his observation of positive after-images.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">Although Hartley's theory is wrong, it adopts the correct <em>metatheory</em>: mental events are the consequence of physical events. Hence the chapter's important point — theories can be wrong while their metatheory is right (cf. Chapter 1).</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">Stare at a candle, close your eyes, and the image persists. Hartley took this as evidence that the underlying particles continue to vibrate after the stimulus is removed.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">Why is Hartley's vibration theory still historically valuable despite being false?</div>
+            <div class="exam-a">Hartley's specific mechanism — vibrating particles — was wrong, but the <em>metatheory</em> behind it was right: mental events are consequences of physical events. The example illustrates that in the history of science, false theories can rest on correct metatheoretical commitments and still help a discipline progress.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 19 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">19</span>
+          <span class="concept-title">Tabula Rasa (John Locke, 1632–1704)</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">The hypothesis that the mind of a newborn baby is a <em>blank sheet</em>, with all ideas arising from experience. The opposing view holds that some ideas — for instance, fear of spiders — are programmed into the body.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">The <em>tabula rasa</em> hypothesis is directly relevant to the later hereditary–environment controversy (Chapter 7). Supporters of <em>tabula rasa</em> place explanatory weight on the environment rather than heredity.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">A modern behaviour-analytic claim that virtually all human behaviour can be explained by reinforcement history is a <em>tabula rasa</em>-leaning position.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">Define <em>tabula rasa</em> and explain why it is relevant beyond the philosophy classroom.</div>
+            <div class="exam-a">Locke's <em>tabula rasa</em> claims the newborn mind is a blank sheet on which experience writes. It anchors one side of the heredity–environment debate by minimising innate content and maximising the explanatory role of experience — a position visible in twentieth-century behaviourism and contested by nativist accounts.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <p class="transition">
+        Hartley supplied the biological metatheory and Locke supplied the empiricist substrate. The next question — once ideas are in
+        the mind — is what they <em>do</em> when they meet. This is where the famous coalescence-versus-brick-wall debate enters,
+        a debate that re-appears throughout twentieth-century psychology.
+      </p>
+
+      <!-- Concept 20 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">20</span>
+          <span class="concept-title">Coalescence Hypothesis (Hartley)</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">Hartley's view that ideas combine to form genuinely <em>new</em> ideas — i.e., the result is not just the sum of its parts.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">Hartley used a biological model. Coalescence resurfaces in the gestalt movement (Chapter 10) — "the whole is more than the sum of its parts" — and in Wundt's notion of creative synthesis.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">Lemonade demonstration: two-thirds of students report that lemonade is a <em>new</em> taste experience, not reducible to "lemon + sugar". Their experience supports coalescence.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">What does the lemonade demonstration tell us about the coalescence hypothesis?</div>
+            <div class="exam-a">Asked whether lemonade is reducible to "lemon" plus "sugar", roughly two-thirds of students report that lemonade is a genuinely new taste — supporting coalescence. The remaining third report that the constituents are still discernible — supporting the brick wall hypothesis. The split shows that subjective reality varies with the reporter, and perhaps both perspectives are partly correct.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 21 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">21</span>
+          <span class="concept-title">Brick Wall Hypothesis (James Mill, 1773–1836)</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">James Mill's view that ideas remain separate even when combined — like bricks in a wall, each retaining its identity. The mind is conceived as a kind of <em>machine</em> rather than a biological organism.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">Behaviourism (Chapter 4) is built on the atomistic, brick-wall assumption. Like all opposed views in psychology, the truth is rarely exclusively one or the other.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">A behaviourist analysis of a complex skill into a chain of simpler stimulus-response units assumes the brick wall hypothesis.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">Contrast the coalescence and brick wall hypotheses, naming a twentieth-century movement aligned with each.</div>
+            <div class="exam-a">Coalescence (Hartley) holds that combined ideas form a new whole — the gestalt movement adopts this assumption. The brick wall hypothesis (James Mill) holds that ideas retain their identity in combination — behaviourism adopts this atomistic assumption. Each captures part of the picture; the truth is rarely exclusively one or the other.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 22 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">22</span>
+          <span class="concept-title">John Stuart Mill's Chemistry Analogy</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">John Stuart Mill (1806–1873), James Mill's son, initially supported his father's brick-wall view but later changed his mind under the influence of evidence from chemistry.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">Chemistry showed that combining substances can produce <em>genuinely new</em> substances: copper and zinc, both soft, combine to form bronze, which is harder than either. By analogy, ideas combined might yield qualitatively new mental products — favouring coalescence.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">Hydrogen and oxygen, both gases, combine to form water — a liquid with none of the obvious properties of either input.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">Why did J.S. Mill abandon the brick wall hypothesis?</div>
+            <div class="exam-a">The chemistry of his time demonstrated that combining substances can produce qualitatively new compounds (e.g., copper + zinc → bronze). Reasoning by analogy, J.S. Mill concluded that combinations of ideas might yield genuinely novel mental products, which is what the coalescence hypothesis requires.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 23 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">23</span>
+          <span class="concept-title">"Association of Ideas" — the Family Doctrine</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">The label <em>associationist philosophy</em> covers any view that places explanatory weight on the combination of ideas in the mind. Thoughts arise not only from experience but from how experiences are combined.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">This label unites the apparently opposed coalescence and brick-wall positions: both agree that ideas combine somehow; they disagree on whether the result is novel or merely a sum.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">"Salt" → "pepper", "up" → "down" — the spontaneous links of the word-association game depend on associationist mechanisms, regardless of whether the combinations produce coalesced wholes.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">What unites associationist philosophers, and what divides them?</div>
+            <div class="exam-a">They are united by the claim that the contents of the mind arise not only from experience but from how experiences combine. They are divided over whether combinations yield genuinely new wholes (coalescence) or remain identifiable units in a structure (brick wall).</div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- ============ BRANCH 4 ============ -->
+    <div class="branch" style="--branch-color: var(--b4);">
+      <div class="branch-header">
+        <span class="branch-num">IV</span>
+        <div class="branch-title-block">
+          <h3>Neuroscience Findings — The Brain–Thought Link</h3>
+          <div class="branch-tagline">Broca, Wernicke and Phineas Gage anchor mental life in the brain</div>
+        </div>
+        <span class="branch-count">4 concepts</span>
+      </div>
+
+      <p class="transition">
+        Psychophysics measured sensations; associationist philosophers theorised about ideas. The third strand — clinical neurology —
+        provided the missing physical evidence: <em>if mental life is caused by the brain, and the brain can be studied through
+        natural science, then mental life can be studied through the methods of natural science.</em>
+      </p>
+
+      <!-- Concept 24 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">24</span>
+          <span class="concept-title">Broca's Area (Pierre Broca, 1824–1880)</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">An area of the frontal lobe identified by Broca, chief of surgery at a hospital near Paris, as responsible for speech production. Damage to it produces a specific language deficit.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">Broca's 51-year-old patient could understand everything but could only say "<em>tan, tan</em>" or, when frustrated, "<em>Sacré nom de Dieu</em>". On autopsy, Broca found a lesion in the left frontal lobe.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">A modern patient with a left frontal stroke who comprehends spoken instructions but produces only halting, telegraphic speech.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">What did Broca's case demonstrate, and why was it historically significant?</div>
+            <div class="exam-a">Broca's autopsy showed a lesion in the left frontal lobe of a patient whose comprehension was intact but whose speech production was reduced almost to a single syllable. The case provided concrete clinical evidence that a specific cognitive function — language production — is linked to a specific brain area, opening the door to the broader doctrine of localisation of function.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 25 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">25</span>
+          <span class="concept-title">Wernicke's Area (Carl Wernicke, 1848–1905)</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">An area in the upper-left temporal lobe, identified by Wernicke roughly ten years after Broca's discovery, that connects speech with meaning.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">Wernicke's patient could produce fluent speech, but the speech was meaningless. Autopsy revealed damage to the upper-left temporal lobe.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">A patient with fluent but empty speech ("That's a thing, the thing of the thing-y") whose comprehension is also impaired.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">How do Broca's and Wernicke's findings together support the doctrine of localisation of function?</div>
+            <div class="exam-a">Broca linked speech production to a specific frontal area; Wernicke linked speech meaning to a specific temporal area. Together they show that distinct components of language are supported by distinct brain regions — strong clinical evidence that the brain does not function as a homogeneous mass but is functionally specialised.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 26 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">26</span>
+          <span class="concept-title">Localisation of Function</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">The principle that <em>different parts of the brain do different things</em>. Different cognitive and behavioural functions are supported by anatomically distinct regions.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">Localisation provided the inferential bridge that mattered for the new psychology: if the mind is caused by the brain, and the brain can be studied scientifically, then so can the mind. This reasoning underwrote Wundt's compromise.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">Modern fMRI mapping of attentional networks, motor regions, and language hubs continues this same research programme.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">State the doctrine of localisation of function and explain its philosophical importance for psychology.</div>
+            <div class="exam-a">Localisation of function is the principle that distinct brain regions support distinct mental and behavioural functions. Philosophically, it strengthens the argument that mental life is caused by physical brain activity, and therefore — since the brain is studied by natural science — mental life is also amenable to natural-scientific methods.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 27 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">27</span>
+          <span class="concept-title">Phineas Gage &amp; the Prefrontal Lobe</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">An American quarryman whose iron tamping rod was driven through his cheek and out above the right temple after an explosive misfired. He recovered physically, but his personality was altered: he became irritable, indecisive, and unable to settle to work.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">"He was no longer Gage", his friends reported. The personality change is now attributed to damage to the prefrontal lobe. Wundt himself referred to the case in an early textbook.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">A modern patient with traumatic prefrontal injury showing preserved IQ but disrupted decision-making and social conduct.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">Why does the case of Phineas Gage feature in introductory psychology textbooks?</div>
+            <div class="exam-a">Gage survived a remarkable injury to the prefrontal region but emerged with a transformed personality — irritable, indecisive, unable to settle to work. The case dramatises the principle that personality and decision-making depend on intact prefrontal function, reinforcing localisation of function and the brain-basis of higher mental life.</div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- ============ BRANCH 5 ============ -->
+    <div class="branch" style="--branch-color: var(--b5);">
+      <div class="branch-header">
+        <span class="branch-num">V</span>
+        <div class="branch-title-block">
+          <h3>Wundt &amp; the New Psychology — The Integrative Compromise</h3>
+          <div class="branch-tagline">Three strands meet at Leipzig in 1879</div>
+        </div>
+        <span class="branch-count">10 concepts</span>
+      </div>
+
+      <p class="transition">
+        Wundt is the hinge of the chapter. Trained as a medical doctor, mentored by Helmholtz, appointed Professor of Philosophy
+        at Zurich and then Leipzig, he was uniquely positioned to fuse psychophysics, associationist philosophy and neuroscience
+        into a single experimental discipline — but only at the cost of a sharp restriction on what counted as scientific.
+      </p>
+
+      <!-- Concept 28 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">28</span>
+          <span class="concept-title">Wundt's First Psychology Laboratory (Leipzig, 1879)</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">The laboratory founded by Wilhelm Wundt (1832–1920) at Leipzig in 1879, conventionally cited as the start of scientific psychology. Wundt called it the <em>"new" psychology</em> to distinguish it from the old psychology of paranormal phenomena.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">Although neat, the date oversimplifies. Weber and Fechner had been doing experimental work for decades; Wundt was influenced by earlier Leipzig researchers and by colleagues at other universities. Science is cumulative (Chapter 1).</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">By 1897 Wundt's lab had grown from four rooms to fourteen, with hundreds of students working in pairs.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">Why is the founding of the Leipzig laboratory in 1879 a useful but oversimplified milestone?</div>
+            <div class="exam-a">It is useful because it marks Wundt's institutional commitment to an experimental psychology. It oversimplifies because it ignores the cumulative nature of science: Weber, Fechner and Helmholtz had already established experimental traditions in psychophysics, and Wundt himself was influenced by earlier researchers at Leipzig and elsewhere.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 29 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">29</span>
+          <span class="concept-title">Helmholtz — Wundt's Mentor</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">Hermann Ludwig von Helmholtz (1821–1894), like Weber, studied sensory psychophysiology. He measured the speed of nerve conduction, developed an early theory of colour perception, and invented optical instruments — optometers, ophthalmometers, ophthalmoscopes — still used today.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">Wundt assisted and worked with Helmholtz at Heidelberg, inheriting an experimental sensibility about vision and an interest in how illusions can illuminate normal perception.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">An ophthalmologist using an ophthalmoscope today is using an instrument lineage developed by Helmholtz.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">How did Helmholtz's research influence Wundt's psychology?</div>
+            <div class="exam-a">Helmholtz combined rigorous measurement (e.g., nerve conduction speed) with theory (early colour perception) and instrumentation. Working under him, Wundt absorbed an experimental ethos that he later transferred to the new psychology — particularly the study of sensation and perception under controlled conditions.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 30 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">30</span>
+          <span class="concept-title">Experimental Psychology vs Völkerpsychologie</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">Wundt held that psychology must be split in two. <em>Experimental psychology</em> studies low-level perceptual processes using scientific methods. <em>Völkerpsychologie</em> ("folk psychology") studies culture, ritual, religion, language, myth — and does not use the experiment.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">This is a <em>metatheoretical assumption</em> (Chapter 1) — no evidence is presented and none can be. Wundt is asserting that two entirely different paradigms of psychology exist. Higher mental processes, in his view, were not amenable to experiment and therefore were not scientific.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">Wundt's ten-volume <em>Völkerpsychologie</em> (1904) dealt with language, myth, religion, society, art, culture and law — topics now claimed by anthropology and ethnography.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">What was Wundt's distinction between experimental psychology and Völkerpsychologie, and why is it metatheoretical?</div>
+            <div class="exam-a">Experimental psychology used controlled manipulation of variables to study low-level perceptual processes; Völkerpsychologie studied culture, ritual, religion and language without experiment. The distinction is metatheoretical because Wundt provided no evidence that the two could not, in principle, be unified — he asserted that they were two different paradigms by stipulation.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 31 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">31</span>
+          <span class="concept-title">Immediate vs Mediate Experience</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content"><em>Immediate experience</em> is the immediate reaction to something, <em>independent of prior knowledge or interpretation</em>. <em>Mediate experience</em> is the reaction mediated by knowledge and understanding — the kind of experience natural sciences typically deal with.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">Wundt argued psychology was special because it had access to immediate experience, which the natural sciences abstract away. Most knowledge — physics, chemistry — is mediated by prior categorisation; only psychology takes the unmediated experience as its object.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">An artist painting a yellow brick representationally must record the immediate experience — a series of yellow rectangular shapes of slightly different colours — not the mediated concept "brick".</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">Distinguish immediate from mediate experience and explain why Wundt thought the distinction made psychology unique.</div>
+            <div class="exam-a">Immediate experience is the unmediated reaction to a stimulus, prior to interpretation; mediate experience is interpreted through prior knowledge. Natural sciences deal with mediate experience because their perspective is inherently abstracted from the subject. Wundt argued that psychology was uniquely placed to nullify this abstraction and study experience in its non-mediated reality.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 32 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">32</span>
+          <span class="concept-title">Inner Perception (innere Wahrnehmung)</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">Wundt's term for the disciplined method by which immediate experience is investigated. He deliberately avoided the word <em>introspection</em> because his procedure was different from common-sense self-examination.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">Inner perception focuses on the experience of the sensation itself, not on any interpretation of it. Achieving it required lengthy training because there is a natural tendency to report mediate experience instead. Wundt's rules for inner perception were:
+              <br>(1) the observer must be properly trained;
+              <br>(2) the observer must know when the stimulus is about to be presented (no surprise);
+              <br>(3) the observer must be in a state of "strained attention";
+              <br>(4) the stimulus must be repeated several times for certainty;
+              <br>(5) the stimulus must be varied in some way and the effect on immediate experience noted (the experimental method).
+            </div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">Presented with a stool, the natural (mediate) report is "I see a stool". The trained inner-perception report is "a flat plane under which are three cylindrical objects of a certain colour".</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">List Wundt's five rules for inner perception and explain why he insisted on each.</div>
+            <div class="exam-a">(1) Trained observer — to overcome the bias toward mediate reporting. (2) Forewarning of stimulus — to prevent surprise distorting the report. (3) Strained attention — to ensure the stimulus, not its memory, is reported. (4) Repetition — to ascertain the description with certainty. (5) Variation of the stimulus — to introduce experimental control. These rules made inner perception look scientifically respectable in a discipline anxious to claim that status.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 33 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">33</span>
+          <span class="concept-title">Psychophysical Parallelism &amp; Monism</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content"><em>Psychophysical parallelism</em>: the principle that psychological events have a form of <em>psychic causality</em> that runs in parallel with, but cannot be reduced to, physical causality. Wundt's interpretation was <em>monist</em>: one physical substance manifests in two kinds of causality — not two substances as in Cartesian dualism.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">Wundt's view aligns with later mind-body theories such as <em>methodological complementarity</em>, derived from Niels Bohr's suggestion that reality may require multiple, mutually incompatible descriptions. The underlying reality is physical, but to describe it fully requires psychological description as well.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">Describing a decision as "she chose to leave" (psychic causality) and "her dorsolateral prefrontal cortex activated" (physical causality) — both descriptions of one underlying event.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">Why is it incorrect to call Wundt a Cartesian dualist?</div>
+            <div class="exam-a">Some authors describe Wundt as dualist, but his position is monist: there is one physical substance that manifests in two kinds of causality — psychic and physical. He held that both descriptions are required to describe reality fully, anticipating later doctrines such as Bohr-inspired methodological complementarity. The two-substance ontology of Descartes is not part of Wundt's view.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <p class="transition">
+        With his rules and his ontology in place, Wundt could state what psychology was <em>for</em>. His three goals show how
+        deeply he modelled psychology on chemistry — the subject matter of consciousness, in his hands, became something to be
+        catalogued like elements of the periodic table.
+      </p>
+
+      <!-- Concept 34 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">34</span>
+          <span class="concept-title">The Three Goals of Psychology</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">Wundt set three goals for the new psychology:
+              <br>(1) <em>Analyse</em> the contents of consciousness into their basic elements;
+              <br>(2) <em>Discover how those elements are connected</em>;
+              <br>(3) <em>Determine the laws</em> that underlie the connections between elements.
+            </div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">"Elements" was not accidental. Wundt was modelling psychology on the achievements of nineteenth-century chemistry — trying to construct a psychological equivalent of the periodic table. The approach was inductive and data-driven; it does not generate explanatory theories. For Wundt, scientific psychology was a matter of <em>observing and cataloguing</em>.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">A research programme that lists every distinguishable sensation in vision, then maps which combinations occur and the laws governing those combinations.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">State Wundt's three goals of psychology and explain the chemistry analogy that underpinned them.</div>
+            <div class="exam-a">(1) Analyse consciousness into elements; (2) discover how elements connect; (3) determine the laws of connection. The use of "elements" reflects Wundt's intention to mirror the periodic table — psychology should catalogue its fundamental units. The approach is inductive and observational rather than theory-generating.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 35 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">35</span>
+          <span class="concept-title">Sensations &amp; Feelings — Wundt's Two Elements</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">Wundt distinguished two elements of consciousness. <em>Sensations</em> are modality-specific (touch, hearing, sight, smell, taste) and refer to events "out there" in the environment. <em>Feelings</em> are not tied to any particular modality and not "out there".</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">Wundt proposed a <em>three-dimensional theory of feeling</em> with the dimensions: <em>pleasurable / unpleasurable</em>, <em>exciting / depressing</em>, and <em>relaxing / straining</em>.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">Hearing a sudden loud bang: the auditory <em>sensation</em> is sharp and modality-specific; the <em>feeling</em> may be unpleasant, exciting, and straining — three dimensions, none tied to hearing as such.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">Describe Wundt's three-dimensional theory of feeling and contrast feelings with sensations.</div>
+            <div class="exam-a">Sensations are modality-specific (touch, hearing, sight, smell, taste) and refer to environmental events; feelings are not modality-specific. Wundt's three-dimensional theory describes feeling along: pleasurable/unpleasurable, exciting/depressing, and relaxing/straining. A single feeling can be located on all three dimensions simultaneously, regardless of which sensory channel triggered it.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 36 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">36</span>
+          <span class="concept-title">Association vs Apperception · Voluntarism</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">Wundt distinguished two ways the contents of consciousness combine. <em>Association</em> is a passive linking of one element with another. <em>Apperception</em> is an active linking, accompanied by a feeling of intention and requiring attention. Because intention is central, Wundt called his system <em>voluntarism</em>.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">Voluntarism foreshadows modern emphases on attention and self-control: cognitive behaviour therapy (avoiding negative thoughts) and mindfulness meditation (focusing on the present) both presuppose voluntary control of cognition. The behaviourists later rejected voluntarism along with introspection (Chapter 4), creating a negative attitude towards Wundt in early-twentieth-century psychology.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">"Table" → "chair" is a passive association — it happens automatically. Hearing the number 12 and being asked to say "the number 3 more than the called number" requires apperception: you must <em>attend</em> and <em>intend</em> to compute 15.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">Define apperception and explain why Wundt's psychology was called voluntarism.</div>
+            <div class="exam-a">Apperception is an active connection of conscious contents, accompanied by intention and requiring attention; it contrasts with passive association. Because immediate experience involves an active process of intention, Wundt called his system voluntarism — emphasising the voluntary act of the observer. The view foreshadows later attention-based therapies and contrasts with the passive associationism the behaviourists preferred.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 37 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">37</span>
+          <span class="concept-title">Creative Synthesis</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">When elements of consciousness are associated or apperceived, the result is sometimes a <em>creative synthesis</em> — a new whole not reducible to its parts.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">Creative synthesis resembles Hartley's earlier coalescence hypothesis and the later gestalt movement (Chapter 10). However, Wundt's psychology was not exclusively coalescent — in other respects it remained atomistic, in keeping with the brick-wall hypothesis. Wundt is therefore mixed on this question.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">A melody is more than its individual notes — that is creative synthesis at work, the same intuition that fuelled gestalt psychology decades later.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">In what sense does creative synthesis link Wundt to both Hartley and the gestalt movement?</div>
+            <div class="exam-a">Hartley's coalescence hypothesis claimed that combined ideas can form genuinely new ideas; the gestalt movement made the same claim about wholes and parts. Wundt's creative synthesis sits between them: when elements of consciousness combine they sometimes form new wholes. Wundt's overall psychology, however, retained atomistic, brick-wall elements, making him an ancestor of both lineages without belonging exclusively to either.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 38 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">38</span>
+          <span class="concept-title">Völkerpsychologie — Wundt's "Other" Psychology</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">Wundt's ten-volume work (published over the last two decades of his life, 1904–) covering language (two volumes), myth and religion (two volumes), society (two volumes), and art, culture and law (one volume each).</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">Wundt believed the most basic unit of thought in this domain was a <em>general impression (Gesamtvorstellung)</em>, not a word — and that <em>intuitive insight</em>, not the experiment, was needed to study it. He rejected intuitive insight as unscientific and so excluded the topic from experimental psychology, while still considering it part of psychology in the broad sense. He stated in his autobiography that Völkerpsychologie was the most satisfying part of his academic life.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">Wundt's Völkerpsychologie now resembles modern anthropology and ethnography. Later qualitative methods (Chapter 8) and humanistic psychology (Chapter 9) returned to the question of intuitive insight scientifically.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">Why has Wundt's Völkerpsychologie been historically underplayed, and why does it deserve attention?</div>
+            <div class="exam-a">Wundt's American student Edward Titchener disagreed with Völkerpsychologie and did not report it. Early histories of psychology relied on Titchener's account, leaving Völkerpsychologie out of the picture. It deserves attention because Wundt himself called it the most satisfying part of his academic life and because its subject matter — language, myth, society, culture — is now a major area of psychology, anthropology, and qualitative research.</div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- ============ BRANCH 6 ============ -->
+    <div class="branch" style="--branch-color: var(--b6);">
+      <div class="branch-header">
+        <span class="branch-num">VI</span>
+        <div class="branch-title-block">
+          <h3>Compromise &amp; Legacy — Why The Restriction Worked</h3>
+          <div class="branch-tagline">A turning point and two competing interpretations of Wundt</div>
+        </div>
+        <span class="branch-count">3 concepts</span>
+      </div>
+
+      <p class="transition">
+        The chapter ends by stepping back. Wundt's restriction of psychology was a strategic masterstroke: by giving up the higher
+        mental processes for now, he won the right to call psychology a science — and once that was established, psychology
+        could expand back into the territory it had given up.
+      </p>
+
+      <!-- Concept 39 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">39</span>
+          <span class="concept-title">Wundt's Strategic Compromise</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content">Wundt restricted experimental psychology to immediate experience and low-level processes, modelled on chemistry, and excluded higher mental processes from the scientific enterprise. He also defined psychology as a <em>pure</em> rather than <em>applied</em> science, and grounded it in <em>inductive</em> philosophy.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">The restriction was a strategic masterstroke. Once psychology was perceived as science and was taught at universities, it could expand back into the topics Wundt had termed Völkerpsychologie. Compromise sometimes works.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">Modern social, developmental, clinical and cultural psychology now study almost everything Wundt placed under Völkerpsychologie — but they do so with the scientific identity Wundt's restriction secured.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">In what sense was Wundt's restriction of psychology a "strategic masterstroke"?</div>
+            <div class="exam-a">By limiting experimental psychology to immediate experience and low-level processes — and by defining it as a pure, inductive science — Wundt made psychology recognisable as a science by nineteenth-century standards. Once that recognition was secured and psychology was taught at universities, the discipline could expand back into the higher-level topics Wundt had assigned to Völkerpsychologie. The short-term restriction unlocked long-term scope.</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Concept 40 -->
+      <div class="concept">
+        <div class="concept-head" onclick="toggle(this)">
+          <span class="concept-id">40</span>
+          <span class="concept-title">Two Interpretations of Wundt's Place in History</span>
+          <span class="concept-toggle">+</span>
+        </div>
+        <div class="concept-body"><div class="concept-inner">
+          <div class="field"><span class="field-label">Definition</span>
+            <div class="field-content"><em>Interpretation 1</em>: Wundt is the founder. Although Weber had conducted experiments earlier and Wundt was Helmholtz's student, Wundt defined the <em>discipline</em> of psychology, called it the "new psychology" to distinguish it from the paranormal old one, was an outstanding lecturer and communicator, and trained PhD students who founded laboratories worldwide.
+              <br><br>
+              <em>Interpretation 2</em>: Wundt's reputation is the result of much later reinterpretation. Historians need a neat starting point; Wundt provides one. In reality, he was just one of several people who founded psychology.</div>
+          </div>
+          <div class="field"><span class="field-label">Explanation</span>
+            <div class="field-content">Both interpretations have weight. Misiak and Sexton (1966) report that Wundt's PhD students started psychology departments in 16 US, 10 German, two each in UK/France/Italy/Poland/Switzerland, and one each in Belgium/Greece/Russia. Whichever reading you adopt, Wundt was pivotal in psychology becoming a science.</div>
+          </div>
+          <div class="field"><span class="field-label">Example</span>
+            <div class="field-content">A modern parallel: every discipline tends to retrofit a single founding figure to a complex collective process — the founding of artificial intelligence, evolutionary biology, or cognitive science is similarly contested.</div>
+          </div>
+          <div class="exam-block">
+            <div class="exam-q">Compare the two interpretations of Wundt's place in the history of psychology.</div>
+            <div class="exam-a">Interpretation 1 takes Wundt's founding role at face value: he defined the discipline, distinguished it from paranormal "old" psychology, was an outstanding teacher, and trained PhD students who founded laboratories around the world. Interpretation 2 sees his reputation as a later reconstruction by historians who needed a neat starting point; in reality he was one of several contributors. Whichever reading is preferred, Wundt was pivotal in psychology becoming a science.</div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SECTION 2 — COMMON MISTAKES ===================== -->
+  <section id="mistakes">
+    <div class="section-head">
+      <span class="section-num">2</span>
+      <h2>Common Student Mistakes</h2>
+    </div>
+    <p class="section-intro">
+      Twelve recurring errors. Each card contrasts the wrong understanding with the correct one. Use these as flashcards: they are
+      where exam marks are most often lost.
+    </p>
+
+    <div class="mistake">
+      <h4>1 · Confusing "psychology" with "psychical research"</h4>
+      <div class="mistake-grid">
+        <div class="mistake-cell"><span class="lbl wrong">The Mistake</span><p>Treating early psychology and psychical research as the same thing because both used the term "psyche" and existed at the same time.</p></div>
+        <div class="mistake-cell"><span class="lbl">The Correction</span><p>Psychical research investigates paranormal claims; the early scientific psychologists deliberately separated themselves. Wundt founded a journal called <em>Psychological Research</em> precisely because <em>Journal of Psychology</em> was already taken by parapsychology.</p></div>
+      </div>
+    </div>
+
+    <div class="mistake">
+      <h4>2 · Treating Weber and Fechner as separate research programmes</h4>
+      <div class="mistake-grid">
+        <div class="mistake-cell"><span class="lbl wrong">The Mistake</span><p>Memorising Weber's law and Fechner's law as two unrelated facts.</p></div>
+        <div class="mistake-cell"><span class="lbl">The Correction</span><p>Fechner was Weber's student. Fechner's law (S = k log R) is a slight extension of Weber's law (JND/stimulus = constant), and Fechner renamed Weber's "sensory psychophysiology" as "psychophysics".</p></div>
+      </div>
+    </div>
+
+    <div class="mistake">
+      <h4>3 · Misstating Weber's law as a constant JND</h4>
+      <div class="mistake-grid">
+        <div class="mistake-cell"><span class="lbl wrong">The Mistake</span><p>Saying Weber's law states that the JND is constant.</p></div>
+        <div class="mistake-cell"><span class="lbl">The Correction</span><p>Weber's law states that the <em>ratio</em> of JND to stimulus intensity is constant. The JND itself grows with stimulus intensity. The constant is JND/Stimulus, not JND.</p></div>
+      </div>
+    </div>
+
+    <div class="mistake">
+      <h4>4 · Calling Wundt a Cartesian dualist</h4>
+      <div class="mistake-grid">
+        <div class="mistake-cell"><span class="lbl wrong">The Mistake</span><p>Inferring that, because Wundt distinguished psychic from physical causality, he believed in two substances.</p></div>
+        <div class="mistake-cell"><span class="lbl">The Correction</span><p>Wundt was a <em>monist</em>: one physical substance manifests in two kinds of causality. His position aligns with later methodological complementarity (Bohr), not with Descartes.</p></div>
+      </div>
+    </div>
+
+    <div class="mistake">
+      <h4>5 · Equating Wundt's "inner perception" with introspection</h4>
+      <div class="mistake-grid">
+        <div class="mistake-cell"><span class="lbl wrong">The Mistake</span><p>Translating "innere Wahrnehmung" as "introspection" and stopping there.</p></div>
+        <div class="mistake-cell"><span class="lbl">The Correction</span><p>Wundt deliberately avoided "introspection". His procedure had five strict rules — trained observer, forewarning, strained attention, repetition, and varied stimulus — making it a controlled laboratory method, not casual self-examination.</p></div>
+      </div>
+    </div>
+
+    <div class="mistake">
+      <h4>6 · Forgetting that Hartley's theory is wrong but his metatheory is right</h4>
+      <div class="mistake-grid">
+        <div class="mistake-cell"><span class="lbl wrong">The Mistake</span><p>Dismissing Hartley because vibrating brain particles are obviously incorrect.</p></div>
+        <div class="mistake-cell"><span class="lbl">The Correction</span><p>The <em>theory</em> is wrong; the <em>metatheory</em> — that mental events are consequences of physical events — is correct. Distinguishing theory from metatheory (Chapter 1) is exam-critical.</p></div>
+      </div>
+    </div>
+
+    <div class="mistake">
+      <h4>7 · Treating coalescence and brick wall as "right vs wrong"</h4>
+      <div class="mistake-grid">
+        <div class="mistake-cell"><span class="lbl wrong">The Mistake</span><p>Picking one hypothesis and arguing the other is incorrect.</p></div>
+        <div class="mistake-cell"><span class="lbl">The Correction</span><p>The lemonade demonstration shows the truth depends on the reporter — both perspectives may be partly right. Coalescence reappears in gestalt; the brick wall reappears in behaviourism.</p></div>
+      </div>
+    </div>
+
+    <div class="mistake">
+      <h4>8 · Saying experimental psychology started exactly in 1879</h4>
+      <div class="mistake-grid">
+        <div class="mistake-cell"><span class="lbl wrong">The Mistake</span><p>Treating "Wundt founded scientific psychology in 1879" as the full story.</p></div>
+        <div class="mistake-cell"><span class="lbl">The Correction</span><p>Science is cumulative. Weber and Fechner were doing experimental work decades earlier; Wundt was Helmholtz's student. The 1879 date marks a useful institutional milestone, not an absolute origin.</p></div>
+      </div>
+    </div>
+
+    <div class="mistake">
+      <h4>9 · Misunderstanding "experiment" in nineteenth-century usage</h4>
+      <div class="mistake-grid">
+        <div class="mistake-cell"><span class="lbl wrong">The Mistake</span><p>Assuming "experiment" in 1879 meant the same as today — random allocation, control groups, independent and dependent variables.</p></div>
+        <div class="mistake-cell"><span class="lbl">The Correction</span><p>In the nineteenth century, "experiment" simply meant the active manipulation of a variable and observation of its effect on another variable. The terms "independent variable" and "dependent variable", and the idea of formal control conditions, only appeared in the 1930s.</p></div>
+      </div>
+    </div>
+
+    <div class="mistake">
+      <h4>10 · Reducing Wundt to experimental psychology only</h4>
+      <div class="mistake-grid">
+        <div class="mistake-cell"><span class="lbl wrong">The Mistake</span><p>Describing Wundt as interested only in low-level perceptual processes.</p></div>
+        <div class="mistake-cell"><span class="lbl">The Correction</span><p>Wundt wrote a ten-volume <em>Völkerpsychologie</em> on language, myth, religion, society, art, culture and law — and called it the most satisfying part of his academic life. Titchener's selective reporting created the narrow caricature.</p></div>
+      </div>
+    </div>
+
+    <div class="mistake">
+      <h4>11 · Confusing voluntarism with structuralism</h4>
+      <div class="mistake-grid">
+        <div class="mistake-cell"><span class="lbl wrong">The Mistake</span><p>Calling Wundt's system "structuralism" — that is Titchener's later American school.</p></div>
+        <div class="mistake-cell"><span class="lbl">The Correction</span><p>Wundt called his system <em>voluntarism</em> because of the active, voluntary act of apperception. Titchener's structuralism dropped voluntarism and focussed on cataloguing structures of consciousness.</p></div>
+      </div>
+    </div>
+
+    <div class="mistake">
+      <h4>12 · Treating quantitative laws as merely "more precise" qualitative claims</h4>
+      <div class="mistake-grid">
+        <div class="mistake-cell"><span class="lbl wrong">The Mistake</span><p>Saying Weber's law is just a more precise way of saying that bigger stimuli produce bigger JNDs.</p></div>
+        <div class="mistake-cell"><span class="lbl">The Correction</span><p>A quantitative law specifies <em>by how much</em>. It is qualitatively different from a qualitative claim. The shift to quantitative prediction was central to psychology's bid for scientific status, mirroring nineteenth-century physics.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== QUICK REFERENCE TABLES ===================== -->
+  <section id="tables">
+    <div class="section-head">
+      <span class="section-num">3</span>
+      <h2>Quick Reference Tables</h2>
+    </div>
+    <p class="section-intro">
+      Five compact tables for last-minute revision. Each is designed to be readable as a unit and to anchor a constellation of facts to a single page.
+    </p>
+
+    <table class="qref-table">
+      <caption>Table 1 · The Six Founding Figures</caption>
+      <thead>
+        <tr><th>Figure</th><th>Dates</th><th>Branch</th><th>Key contribution</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Descartes</td><td>17th century</td><td>Pre-scientific</td><td>Cartesian dualism — placed mind outside science</td></tr>
+        <tr><td>Hartley</td><td>1705–1757</td><td>Associationism</td><td>Vibration theory; coalescence hypothesis</td></tr>
+        <tr><td>Weber</td><td>1795–1878</td><td>Psychophysics</td><td>Two-point threshold; JND; Weber's law</td></tr>
+        <tr><td>Fechner</td><td>1801–1887</td><td>Psychophysics</td><td>Coined "psychophysics"; Fechner's law; experimental aesthetics</td></tr>
+        <tr><td>Helmholtz</td><td>1821–1894</td><td>Sensory physiology</td><td>Nerve conduction speed; colour theory; Wundt's mentor</td></tr>
+        <tr><td>Wundt</td><td>1832–1920</td><td>Integration</td><td>First lab Leipzig 1879; voluntarism; Völkerpsychologie</td></tr>
+      </tbody>
+    </table>
+
+    <table class="qref-table">
+      <caption>Table 2 · Weber's Law vs Fechner's Law</caption>
+      <thead>
+        <tr><th>Feature</th><th>Weber's law</th><th>Fechner's law</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Equation</td><td>JND / R = constant</td><td>S = k × log R</td></tr>
+        <tr><td>What it predicts</td><td>The ratio of JND to stimulus is constant</td><td>Sensation grows logarithmically with stimulus</td></tr>
+        <tr><td>Type of prediction</td><td>Quantitative</td><td>Quantitative (logarithmic extension)</td></tr>
+        <tr><td>Methods used</td><td>"Same or different" judgments</td><td>Forced choice; method of adjustment</td></tr>
+        <tr><td>Modern descendant</td><td>Foundation for psychophysics</td><td>Foundation for signal detection theory</td></tr>
+      </tbody>
+    </table>
+
+    <table class="qref-table">
+      <caption>Table 3 · Coalescence vs Brick Wall</caption>
+      <thead>
+        <tr><th>Feature</th><th>Coalescence (Hartley)</th><th>Brick wall (J. Mill)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Combination of ideas</td><td>Forms genuinely new ideas</td><td>Ideas remain separate</td></tr>
+        <tr><td>Underlying model</td><td>Biological</td><td>Mechanical (machine)</td></tr>
+        <tr><td>Lemonade demonstration</td><td>2/3 of students: a new taste</td><td>1/3 of students: lemon + sugar still discernible</td></tr>
+        <tr><td>20th-century descendant</td><td>Gestalt psychology (Ch. 10)</td><td>Behaviourism (Ch. 4)</td></tr>
+        <tr><td>J.S. Mill's later view</td><td>Adopted (chemistry analogy)</td><td>Initially supported, then abandoned</td></tr>
+      </tbody>
+    </table>
+
+    <table class="qref-table">
+      <caption>Table 4 · Wundt's Five Rules for Inner Perception</caption>
+      <thead>
+        <tr><th>Rule</th><th>Reason</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1 · Trained observer</td><td>Naïve observers naturally report mediate, not immediate, experience</td></tr>
+        <tr><td>2 · Forewarned of stimulus</td><td>Surprise distorts the report</td></tr>
+        <tr><td>3 · State of strained attention</td><td>Ensures the stimulus, not the memory, is reported</td></tr>
+        <tr><td>4 · Stimulus repeated several times</td><td>Allows the description to be ascertained with certainty</td></tr>
+        <tr><td>5 · Stimulus systematically varied</td><td>Introduces experimental control — the experimental method</td></tr>
+      </tbody>
+    </table>
+
+    <table class="qref-table">
+      <caption>Table 5 · Localisation Cases</caption>
+      <thead>
+        <tr><th>Case</th><th>Brain area</th><th>Function</th><th>Symptom</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Broca's patient</td><td>Left frontal lobe (Broca's area)</td><td>Speech production</td><td>"Tan, tan" — comprehension intact, production lost</td></tr>
+        <tr><td>Wernicke's patient</td><td>Upper-left temporal lobe (Wernicke's area)</td><td>Connecting speech with meaning</td><td>Fluent but meaningless speech</td></tr>
+        <tr><td>Phineas Gage</td><td>Prefrontal lobe</td><td>Personality, decision-making</td><td>Irritable, indecisive, "no longer Gage"</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===================== EXAM CHECKLIST ===================== -->
+  <section id="checklist">
+    <div class="section-head">
+      <span class="section-num">4</span>
+      <h2>Final Exam Preparation Checklist</h2>
+    </div>
+    <p class="section-intro">
+      Tick each item only when you can deliver it from memory in plain prose, without notes. The list is grouped by branch so you
+      can see at a glance which area still needs work.
+    </p>
+
+    <div class="checklist">
+      <div class="check-group">
+        <h4>Branch I — Pre-scientific Era</h4>
+        <label class="check-item"><input type="checkbox"><span>I can explain Cartesian dualism as a diplomatic compromise and its long-term cost for psychology</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can give the etymology of "psychology" via Psyche and Eros</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can describe spiritualism's universal soul as unfalsifiable and explain why this disqualified it as science</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can use the ouija board to illustrate ordinary psychological mechanisms behind apparent paranormal effects</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can give the dates: Society for Psychical Research 1882; British Psychological Society 1901</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can explain the public confusion between "psychical" and "psychological"</span></label>
+      </div>
+
+      <div class="check-group">
+        <h4>Branch II — Psychophysics</h4>
+        <label class="check-item"><input type="checkbox"><span>I can define sensory psychophysiology and state Weber's role</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can describe the aesthesiometer and the two-point threshold</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can define the JND and explain why it varies with stimulus magnitude</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can write Weber's law (JND/R = constant) and state its significance</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can write Fechner's law (S = k log R) and explain the relationship to Weber's law</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can describe Fechner's two methods and explain why forced choice improves on Weber's method</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can explain Fechner's experimental aesthetics and the golden ratio</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can distinguish quantitative from qualitative prediction and explain the connection to physics</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can outline how Fechner anticipates signal detection theory</span></label>
+      </div>
+
+      <div class="check-group">
+        <h4>Branch III — Associationist Philosophy</h4>
+        <label class="check-item"><input type="checkbox"><span>I can describe Hartley's vibration theory and explain why its metatheory is correct even though the theory is wrong</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can define Locke's tabula rasa and connect it to the heredity–environment debate</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can contrast the coalescence hypothesis with the brick wall hypothesis</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can explain J.S. Mill's chemistry analogy</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can use the lemonade demonstration to illustrate the coalescence/brick wall split</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can name the twentieth-century descendants of each hypothesis (gestalt vs behaviourism)</span></label>
+      </div>
+
+      <div class="check-group">
+        <h4>Branch IV — Neuroscience</h4>
+        <label class="check-item"><input type="checkbox"><span>I can describe Broca's case ("tan, tan") and identify the location of Broca's area</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can describe Wernicke's case (fluent but meaningless speech) and identify Wernicke's area</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can state and defend the doctrine of localisation of function</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can describe Phineas Gage's case and link it to the prefrontal lobe</span></label>
+      </div>
+
+      <div class="check-group">
+        <h4>Branch V — Wundt &amp; the New Psychology</h4>
+        <label class="check-item"><input type="checkbox"><span>I can give the date and location of the first laboratory and explain why it is an oversimplified milestone</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can identify Helmholtz as Wundt's mentor and list Helmholtz's contributions</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can distinguish experimental psychology from Völkerpsychologie</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can distinguish immediate from mediate experience using the brick/photograph example</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can list and justify Wundt's five rules for inner perception</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can explain psychophysical parallelism and defend Wundt as monist, not dualist</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can state Wundt's three goals of psychology and explain the chemistry analogy</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can distinguish sensations from feelings and reproduce the three-dimensional theory of feeling</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can distinguish association from apperception and explain why Wundt's system is called voluntarism</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can define creative synthesis and connect it to coalescence and gestalt</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can describe Völkerpsychologie's content and explain why Titchener obscured it</span></label>
+      </div>
+
+      <div class="check-group">
+        <h4>Branch VI — Compromise &amp; Legacy</h4>
+        <label class="check-item"><input type="checkbox"><span>I can explain why Wundt's restriction was a "strategic masterstroke"</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can outline the two competing interpretations of Wundt's place in history</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can locate this chapter in the wider arc: Chapter 1 (what counts as science) → Chapter 2 (Wundt's compromise) → Chapter 3+ (subsequent reactions)</span></label>
+      </div>
+
+      <div class="check-group">
+        <h4>Cross-cutting Skills</h4>
+        <label class="check-item"><input type="checkbox"><span>I can answer "Why was Wundt's compromise necessary?" in three minutes orally</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can write a 600-word essay using the six branches as my structural skeleton</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can identify which branch any single concept belongs to within five seconds</span></label>
+        <label class="check-item"><input type="checkbox"><span>I can name the twelve common student mistakes and articulate the correct view of each</span></label>
+      </div>
+    </div>
+  </section>
+
+  <div class="endmark">
+    <div class="symbol">⎯⎯ ✦ ⎯⎯</div>
+    Compromise sometimes works.
+  </div>
+
+</div>
+
+<script>
+  function toggle(el) {
+    const c = el.parentElement;
+    c.classList.toggle('open');
+  }
+
+  // Strike through completed checklist items
+  document.querySelectorAll('.check-item input').forEach(input => {
+    input.addEventListener('change', e => {
+      e.target.closest('.check-item').classList.toggle('done', e.target.checked);
+    });
+  });
+</script>
+</body>
+</html>
